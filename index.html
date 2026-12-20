@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akruti Interior Designer | Best Interior Designer in Surat Since 2007</title>
+    <meta
+      name="description"
+      content="Akruti Interior Designer by Mrs. Divya Patel: residential, commercial &amp; 3D interior design in Surat. Turnkey home interiors for 2BHK, 3BHK, 4BHK &amp; offices. Book a free consultation."
+    />
+    <meta
+      name="keywords"
+      content="interior designer in Surat, home interior Surat, 3BHK interior Surat, office interior designer Surat, modular kitchen Surat"
+    />
+    <meta name="theme-color" content="#F7F3EC" id="meta-theme-color" />
+    <meta name="author" content="Akruti Interior Designer - Mrs. Divya Patel" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Akruti Interior Designer | Best Interior Designer in Surat Since 2007" />
+    <meta
+      property="og:description"
+      content="Spaces that reflect you. Residential, commercial &amp; 3D interior design in Surat by Mrs. Divya Patel. 18+ years of turnkey execution."
+    />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Akruti Interior Designer" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Cormorant Garamond & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent Flash of Wrong Theme + Preload Theme-Matched LCP Hero Plate -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('akruti-theme');
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#141210' : '#F7F3EC');
+          }
+          var isMobile = window.innerWidth <= 820;
+          var plateHref =
+            theme === 'dark'
+              ? isMobile
+                ? '/hero/plate-night-960.webp'
+                : '/hero/plate-night-1920.webp'
+              : isMobile
+              ? '/hero/plate-day-960.webp'
+              : '/hero/plate-day-1920.webp';
+          var link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.href = plateHref;
+          link.setAttribute('fetchpriority', 'high');
+          document.head.appendChild(link);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+
+    <!-- LocalBusiness / InteriorDesigner JSON-LD Schema -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "InteriorDesigner",
+        "name": "Akruti Interior Designer",
+        "alternateName": "Akruti Interiors",
+        "description": "Residential, commercial, exterior elevation, 3D visualization, and turnkey interior design studio in Surat led by Mrs. Divya Patel since 2007.",
+        "founder": {
+          "@type": "Person",
+          "name": "Mrs. Divya Patel"
+        },
+        "foundingDate": "2007",
+        "telephone": "[ADD NUMBER]",
+        "email": "[ADD EMAIL]",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "[ADD FULL ADDRESS]",
+          "addressLocality": "Surat",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        },
+        "areaServed": [
+          "Surat",
+          "Dindoli",
+          "Vesu",
+          "Adajan",
+          "Pal",
+          "Althan",
+          "Varachha",
+          "Gujarat"
+        ],
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Akruti%20Interior%20Designer&query_place_id=ChIJe-WoygBS4DsRIO1pysNQkao",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.6",
+          "reviewCount": "13",
+          "bestRating": "5"
+        },
+        "priceRange": "₹₹ - ₹₹₹"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
