@@ -1,0 +1,480 @@
+#hero-reel {
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  height: 1000vh;
+  background-color: var(--bg);
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 3 / 4) {
+  #hero-reel {
+    --u: min(calc(100vw / 390), calc(100vh / 844));
+    height: 800vh;
+  }
+}
+
+#hero-reel .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+#hero-reel #plate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#hero-reel .plate-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: opacity;
+}
+
+#hero-reel #film {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+#hero-reel #film.is-live {
+  opacity: 1;
+}
+
+#hero-reel .lamp-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 52% 48%,
+    rgba(255, 184, 107, 0.22) 0%,
+    rgba(255, 184, 107, 0.1) 36%,
+    transparent 68%
+  );
+}
+
+#hero-reel .vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#hero-reel .vignette-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22%;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg) 55%, transparent) 0%,
+    transparent 100%
+  );
+}
+
+#hero-reel .vignette-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 36%;
+  background: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--bg) 50%, transparent) 0%,
+    transparent 100%
+  );
+}
+
+#hero-reel .intro-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--bg) 78%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 42%, transparent) 46%,
+    transparent 82%
+  );
+}
+
+#hero-reel .scene {
+  position: absolute;
+  width: 1600px;
+  height: 900px;
+  left: 50%;
+  top: 50%;
+  transform-origin: 0 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Floating signs */
+#hero-reel .reel-sign {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.02;
+  text-align: center;
+  color: var(--text);
+  text-shadow: 0 2px 24px color-mix(in srgb, var(--bg) 60%, transparent);
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+  opacity: 0;
+  visibility: hidden;
+}
+
+#hero-reel .reel-sign::after {
+  content: '';
+  display: block;
+  width: 58px;
+  height: 1px;
+  background-color: var(--accent);
+  margin: 0.28em auto 0.24em;
+}
+
+#hero-reel .reel-sign small {
+  display: block;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.3em;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Wall slogan */
+#hero-reel #wall {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 84px;
+  line-height: 0.9;
+  color: var(--text);
+  text-shadow: 0 2px 24px color-mix(in srgb, var(--bg) 60%, transparent);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Shared Glass Surface */
+#hero-reel .glass {
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-radius: 12px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(
+    160deg,
+    rgba(247, 243, 236, 0.84),
+    rgba(237, 228, 214, 0.76)
+  );
+  border: 1px solid rgba(184, 146, 90, 0.38);
+  color: #2B2724;
+}
+
+[data-theme='dark'] #hero-reel .glass {
+  background: linear-gradient(
+    160deg,
+    rgba(42, 38, 34, 0.76),
+    rgba(20, 18, 16, 0.82)
+  );
+  border: 1px solid rgba(212, 175, 114, 0.32);
+  color: #F2ECE2;
+}
+
+/* Service Card (#zone) */
+#hero-reel #zone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 330px;
+  padding: 26px;
+  transform-origin: 0 50%;
+  will-change: transform, opacity, filter;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#hero-reel #zone .zone-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+
+#hero-reel #zone .zone-more > div {
+  overflow: hidden;
+}
+
+#hero-reel #zone .zone-secondary-btn {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+#hero-reel #zone.open .zone-more,
+#hero-reel #zone:hover .zone-more,
+#hero-reel #zone:focus-within .zone-more {
+  grid-template-rows: 1fr;
+}
+
+#hero-reel #zone.open .zone-secondary-btn,
+#hero-reel #zone:hover .zone-secondary-btn,
+#hero-reel #zone:focus-within .zone-secondary-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Project Fan (#plans) */
+#hero-reel #plans {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  perspective: 1200px;
+  transform-origin: 0 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+#hero-reel .plan {
+  width: 240px;
+  margin-right: -14px;
+  padding: 14px;
+  transform-origin: 50% 100%;
+  transition: transform 0.5s var(--ease);
+  will-change: transform, opacity, filter;
+  opacity: 0;
+  visibility: hidden;
+  position: relative;
+}
+
+#hero-reel .plan:last-child {
+  margin-right: 0;
+  z-index: 2;
+}
+
+#hero-reel #plans.is-tight .plan {
+  margin-right: -150px;
+}
+
+#hero-reel #plans.is-tight .plan:nth-child(2) {
+  z-index: 1;
+}
+
+#hero-reel .plan.lift {
+  transform: perspective(1200px) rotateY(-6deg) translateY(-20px) scale(1.35) !important;
+  transform-origin: 30% 100%;
+  z-index: 5;
+}
+
+/* Screen-space Intro */
+#hero-reel #intro {
+  position: absolute;
+  left: max(20px, calc(56 * var(--u)));
+  bottom: max(28px, calc(64 * var(--u)));
+  max-width: min(calc(590 * var(--u)), calc(100vw - 40px));
+  z-index: 6;
+  will-change: transform, opacity, filter;
+}
+
+#hero-reel #intro h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.65rem, calc(76 * var(--u)), 5.4rem);
+  line-height: 1.01;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin-bottom: calc(18 * var(--u));
+}
+
+#hero-reel #intro .intro-lead {
+  font-size: clamp(0.92rem, calc(16.5 * var(--u)), 1.08rem);
+  line-height: 1.68;
+  color: var(--text-secondary);
+  max-width: calc(470 * var(--u));
+  margin-bottom: calc(28 * var(--u));
+}
+
+/* Overview Slides (#over) */
+#hero-reel #over {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -46%);
+  width: min(calc(1000 * var(--u)), calc(100vw - 40px));
+  text-align: center;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#hero-reel .over-slide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+#hero-reel #s1 h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: calc(92 * var(--u));
+  line-height: 0.95;
+  color: var(--text);
+  text-shadow: 0 2px 24px color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+#hero-reel #s2 .s2-lead {
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: calc(28 * var(--u));
+  line-height: 1.35;
+  color: var(--text);
+  text-shadow: 0 2px 20px color-mix(in srgb, var(--bg) 65%, transparent);
+  margin-bottom: calc(12 * var(--u));
+}
+
+#hero-reel #s2 h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: calc(64 * var(--u));
+  line-height: 1.02;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  text-shadow: 0 2px 24px color-mix(in srgb, var(--bg) 60%, transparent);
+  margin-bottom: calc(26 * var(--u));
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 3 / 4) {
+  #hero-reel #over {
+    width: min(calc(360 * var(--u)), calc(100vw - 32px));
+  }
+  #hero-reel #s1 h2 {
+    font-size: calc(50 * var(--u));
+  }
+  #hero-reel #s2 .s2-lead {
+    font-size: calc(19 * var(--u));
+  }
+  #hero-reel #s2 h2 {
+    font-size: calc(34 * var(--u));
+  }
+}
+
+#hero-reel .over-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background-color: color-mix(in srgb, var(--surface) 58%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 7;
+  cursor: pointer;
+  transition: border-color 0.25s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+#hero-reel .over-arrow:hover {
+  border-color: var(--accent);
+}
+
+#hero-reel .over-arrow-prev {
+  left: calc(30 * var(--u));
+}
+
+#hero-reel .over-arrow-next {
+  right: calc(30 * var(--u));
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 3 / 4) {
+  #hero-reel .over-arrow {
+    width: calc(36 * var(--u));
+    height: calc(36 * var(--u));
+  }
+  #hero-reel .over-arrow-prev {
+    left: calc(12 * var(--u));
+  }
+  #hero-reel .over-arrow-next {
+    right: calc(12 * var(--u));
+  }
+}
+
+#hero-reel .over-dots {
+  position: absolute;
+  left: 50%;
+  bottom: max(28px, calc(48 * var(--u)));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  z-index: 7;
+  opacity: 0;
+}
+
+#hero-reel .over-dot {
+  height: calc(3 * var(--u));
+  min-height: 3px;
+  width: calc(10 * var(--u));
+  min-width: 10px;
+  border-radius: 9999px;
+  background-color: var(--border);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.35s var(--ease), background-color 0.35s ease;
+}
+
+#hero-reel .over-dot.is-active {
+  width: calc(30 * var(--u));
+  min-width: 28px;
+  background-color: var(--accent);
+}
+
+#hero-reel .skip-intro {
+  position: absolute;
+  right: 20px;
+  bottom: 76px;
+  z-index: 8;
+}
+
+@media (min-width: 640px) {
+  #hero-reel .skip-intro {
+    right: 24px;
+    bottom: 84px;
+  }
+}
