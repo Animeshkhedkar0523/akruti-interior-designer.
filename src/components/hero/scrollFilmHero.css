@@ -3,6 +3,8 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   height: 1000vh;
+  width: 100%;
+  overflow-x: clip;
   background-color: var(--bg);
 }
 
@@ -107,12 +109,12 @@
   inset: 0;
   pointer-events: none;
   z-index: 2;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--bg) 78%, transparent) 0%,
-    color-mix(in srgb, var(--bg) 42%, transparent) 46%,
-    transparent 82%
-  );
+  background: radial-gradient(
+      ellipse 78% 68% at 50% 50%,
+      color-mix(in srgb, var(--bg) 72%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 42%, transparent) 62%,
+      color-mix(in srgb, var(--bg) 22%, transparent) 100%
+    );
 }
 
 #hero-reel .scene {
@@ -293,32 +295,57 @@
   z-index: 5;
 }
 
-/* Screen-space Intro */
+/* Screen-space Intro (centered cleanly across mobile, tablet & desktop) */
 #hero-reel #intro {
   position: absolute;
-  left: max(20px, calc(56 * var(--u)));
-  bottom: max(28px, calc(64 * var(--u)));
-  max-width: min(calc(590 * var(--u)), calc(100vw - 40px));
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 84px 20px 88px;
   z-index: 6;
   will-change: transform, opacity, filter;
+}
+
+#hero-reel #intro .intro-inner {
+  width: 100%;
+  max-width: min(700px, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 #hero-reel #intro h1 {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 500;
-  font-size: clamp(2.65rem, calc(76 * var(--u)), 5.4rem);
-  line-height: 1.01;
+  font-size: clamp(2.55rem, calc(76 * var(--u)), 5.4rem);
+  line-height: 1.02;
   letter-spacing: -0.015em;
   color: var(--text);
-  margin-bottom: calc(18 * var(--u));
+  margin-bottom: clamp(14px, calc(18 * var(--u)), 22px);
+  text-shadow: 0 2px 24px color-mix(in srgb, var(--bg) 65%, transparent);
 }
 
 #hero-reel #intro .intro-lead {
-  font-size: clamp(0.92rem, calc(16.5 * var(--u)), 1.08rem);
-  line-height: 1.68;
-  color: var(--text-secondary);
-  max-width: calc(470 * var(--u));
-  margin-bottom: calc(28 * var(--u));
+  font-size: clamp(0.9rem, calc(16.5 * var(--u)), 1.08rem);
+  line-height: 1.65;
+  color: var(--text);
+  opacity: 0.88;
+  max-width: 520px;
+  margin-inline: auto;
+  margin-bottom: clamp(22px, calc(28 * var(--u)), 34px);
+}
+
+@media (max-width: 639px) {
+  #hero-reel #intro {
+    padding: 78px 18px 82px;
+  }
+  #hero-reel #intro h1 {
+    font-size: clamp(2.35rem, 11vw, 3.1rem);
+  }
 }
 
 /* Overview Slides (#over) */
@@ -467,13 +494,17 @@
 
 #hero-reel .skip-intro {
   position: absolute;
-  right: 20px;
-  bottom: 76px;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  white-space: nowrap;
   z-index: 8;
 }
 
 @media (min-width: 640px) {
   #hero-reel .skip-intro {
+    left: auto;
+    transform: none;
     right: 24px;
     bottom: 84px;
   }

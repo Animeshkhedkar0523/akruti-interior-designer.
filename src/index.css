@@ -73,6 +73,7 @@
     color: var(--text);
     font-family: 'Manrope', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -80,8 +81,14 @@
   body {
     background-color: var(--bg);
     color: var(--text);
-    overflow-x: hidden;
+    overflow-x: clip;
+    width: 100%;
     transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  #root {
+    overflow-x: clip;
+    width: 100%;
   }
 
   h1, h2, h3, h4, .font-serif-display {

@@ -627,7 +627,7 @@ export const ScrollFilmHero: React.FC = () => {
             </button>
           </div>
 
-          <div className="max-w-xl space-y-5">
+          <div className="max-w-xl mx-auto text-center space-y-5 flex flex-col items-center">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/75 text-[0.72rem] uppercase tracking-[0.2em] text-[var(--text-secondary)] font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
               <span>Surat Studio · Est. {BUSINESS.established}</span>
@@ -640,7 +640,7 @@ export const ScrollFilmHero: React.FC = () => {
               <span className="text-[var(--text)] font-medium">{BUSINESS.founder}</span>.
               Functional spaces crafted around your family and budget, concept to completion.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap justify-center gap-3">
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] text-xs font-semibold uppercase tracking-[0.12em]"
@@ -883,55 +883,57 @@ export const ScrollFilmHero: React.FC = () => {
           </div>
         </div>
 
-        {/* 5.1 Screen-space Intro (keeps real page <h1>) */}
+        {/* 5.1 Screen-space Intro (keeps real page <h1>, centered cleanly) */}
         <div id="intro" ref={introRef}>
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/70 backdrop-blur-md text-[0.72rem] uppercase tracking-[0.2em] text-[var(--text-secondary)] font-medium mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-            <span>Surat Studio · Est. {BUSINESS.established}</span>
-          </div>
+          <div className="intro-inner">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/80 backdrop-blur-md text-[0.68rem] sm:text-[0.72rem] uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[var(--text-secondary)] font-medium mb-4 sm:mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
+              <span>Surat Studio · Est. {BUSINESS.established}</span>
+            </div>
 
-          <h1>{BUSINESS.tagline}</h1>
+            <h1>{BUSINESS.tagline}</h1>
 
-          <p className="intro-lead">
-            Thoughtful residential, commercial &amp; 3D interior design led by{' '}
-            <span className="text-[var(--text)] font-medium">{BUSINESS.founder}</span>.
-            Functional spaces crafted around your family and budget, concept to completion.
-          </p>
+            <p className="intro-lead">
+              Thoughtful residential, commercial &amp; 3D interior design led by{' '}
+              <span className="text-[var(--text)] font-semibold">{BUSINESS.founder}</span>.
+              Functional spaces crafted around your family and budget, concept to completion.
+            </p>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] text-[0.82rem] font-semibold uppercase tracking-[0.12em] transition-all duration-300 shadow-[0_14px_34px_-14px_rgba(184,146,90,0.65)] hover:-translate-y-0.5"
-            >
-              Book Free Consultation
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/projects"
-              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg border border-[var(--border)] bg-[var(--bg)]/65 hover:bg-[var(--surface)] hover:border-[var(--accent)] backdrop-blur-md text-[var(--text)] text-[0.82rem] font-semibold uppercase tracking-[0.12em] transition-all duration-300"
-            >
-              View Our Work
-            </Link>
-          </div>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-[320px] sm:max-w-none">
+              <Link
+                to="/contact"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 sm:py-4 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-contrast)] text-[0.78rem] sm:text-[0.82rem] font-semibold uppercase tracking-[0.12em] transition-all duration-300 shadow-[0_14px_34px_-14px_rgba(184,146,90,0.65)] hover:-translate-y-0.5"
+              >
+                Book Free Consultation
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
+              <Link
+                to="/projects"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 sm:py-4 rounded-lg border border-[var(--border)] bg-[var(--bg)]/80 hover:bg-[var(--surface)] hover:border-[var(--accent)] backdrop-blur-md text-[var(--text)] text-[0.78rem] sm:text-[0.82rem] font-semibold uppercase tracking-[0.12em] transition-all duration-300"
+              >
+                View Our Work
+              </Link>
+            </div>
 
-          <div className="mt-7 flex items-center gap-3">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--bg)]/70 hover:border-[var(--accent)] backdrop-blur-md text-xs text-[var(--text-secondary)] hover:text-[var(--text)] transition-all duration-300 cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[var(--accent-text)]" />
-              <span>
-                {isDark
-                  ? 'Evening Mood Active — Switch to Daylight'
-                  : 'Daylight Active — Preview Evening Glow'}
-              </span>
-              {isDark ? (
-                <Sun className="w-3.5 h-3.5 text-[var(--accent)] transition-transform duration-500 group-hover:rotate-45" />
-              ) : (
-                <Moon className="w-3.5 h-3.5 text-[var(--accent-text)] transition-transform duration-500 group-hover:-rotate-12" />
-              )}
-            </button>
+            <div className="mt-5 sm:mt-7 flex items-center justify-center">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="group inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--bg)]/80 hover:border-[var(--accent)] backdrop-blur-md text-[0.72rem] sm:text-xs text-[var(--text-secondary)] hover:text-[var(--text)] transition-all duration-300 cursor-pointer max-w-[calc(100vw-40px)]"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
+                <span className="truncate">
+                  {isDark
+                    ? 'Evening Mood — Switch to Day'
+                    : 'Daylight — Preview Evening Glow'}
+                </span>
+                {isDark ? (
+                  <Sun className="w-3.5 h-3.5 text-[var(--accent)] shrink-0 transition-transform duration-500 group-hover:rotate-45" />
+                ) : (
+                  <Moon className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0 transition-transform duration-500 group-hover:-rotate-12" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
 
