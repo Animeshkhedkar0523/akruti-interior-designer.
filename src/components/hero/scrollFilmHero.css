@@ -86,7 +86,7 @@
   height: 22%;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--bg) 55%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 38%, transparent) 0%,
     transparent 100%
   );
 }
@@ -99,7 +99,7 @@
   height: 36%;
   background: linear-gradient(
     0deg,
-    color-mix(in srgb, var(--bg) 50%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 36%, transparent) 0%,
     transparent 100%
   );
 }
@@ -110,10 +110,10 @@
   pointer-events: none;
   z-index: 2;
   background: radial-gradient(
-      ellipse 78% 68% at 50% 50%,
-      color-mix(in srgb, var(--bg) 72%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 42%, transparent) 62%,
-      color-mix(in srgb, var(--bg) 22%, transparent) 100%
+      ellipse 76% 64% at 50% 50%,
+      color-mix(in srgb, var(--bg) 50%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 26%, transparent) 62%,
+      color-mix(in srgb, var(--bg) 10%, transparent) 100%
     );
 }
 
@@ -333,10 +333,11 @@
   font-size: clamp(0.9rem, calc(16.5 * var(--u)), 1.08rem);
   line-height: 1.65;
   color: var(--text);
-  opacity: 0.88;
+  opacity: 0.94;
   max-width: 520px;
   margin-inline: auto;
   margin-bottom: clamp(22px, calc(28 * var(--u)), 34px);
+  text-shadow: 0 1px 18px color-mix(in srgb, var(--bg) 75%, transparent);
 }
 
 @media (max-width: 639px) {
