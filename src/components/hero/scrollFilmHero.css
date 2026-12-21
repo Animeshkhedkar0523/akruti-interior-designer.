@@ -117,6 +117,28 @@
     );
 }
 
+/* Day mode: keep the sunlit ivory room vivid and clear instead of washed out */
+[data-theme='light'] #hero-reel .intro-scrim {
+  background: radial-gradient(
+      ellipse 70% 56% at 50% 50%,
+      rgba(247, 243, 236, 0.28) 0%,
+      rgba(247, 243, 236, 0.1) 60%,
+      rgba(247, 243, 236, 0) 100%
+    );
+}
+
+[data-theme='light'] #hero-reel .vignette-top {
+  background: linear-gradient(180deg, rgba(247, 243, 236, 0.22) 0%, transparent 100%);
+}
+
+[data-theme='light'] #hero-reel .vignette-bottom {
+  background: linear-gradient(0deg, rgba(247, 243, 236, 0.18) 0%, transparent 100%);
+}
+
+[data-theme='light'] #hero-reel .plate-layer:first-child {
+  filter: contrast(1.06) saturate(1.08) brightness(0.95);
+}
+
 #hero-reel .scene {
   position: absolute;
   width: 1600px;
