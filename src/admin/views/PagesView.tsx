@@ -36,6 +36,7 @@ import {
 } from '../../content/sectionRegistry';
 import type { PageConfig, SectionInstance } from '../../content/schema';
 import { RichTextEditor } from '../components/RichTextEditor';
+import { ImagePickerField } from '../components/ImagePickerField';
 
 const SortableSectionRow: React.FC<{
   section: SectionInstance;
@@ -667,10 +668,18 @@ export const PagesView: React.FC<{ initialSlug?: string }> = ({ initialSlug }) =
                   const val = activeSection.props[field.key];
                   return (
                     <div key={field.key} className="space-y-1">
-                      <label className="block text-xs uppercase tracking-wider text-[var(--text-secondary)] font-medium">
-                        {field.label}
-                      </label>
-                      {field.type === 'textarea' ? (
+                      {field.type !== 'image' && (
+                        <label className="block text-xs uppercase tracking-wider text-[var(--text-secondary)] font-medium">
+                          {field.label}
+                        </label>
+                      )}
+                      {field.type === 'image' ? (
+                        <ImagePickerField
+                          label={field.label}
+                          value={String(val ?? '')}
+                          onChange={(url) => updateSectionProp(field.key, url)}
+                        />
+                      ) : field.type === 'textarea' ? (
                         <textarea
                           rows={3}
                           value={String(val ?? '')}

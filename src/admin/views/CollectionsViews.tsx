@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useCms } from '../cmsStore';
 import { BeforeAfterSlider } from '../../components/BeforeAfterSlider';
+import { ImagePickerField } from '../components/ImagePickerField';
 import type { GalleryRecord, ReviewRecord } from '../../content/schema';
 
 export const GalleryView: React.FC = () => {
@@ -354,7 +355,6 @@ export const ProjectsView: React.FC = () => {
                     ['typology', 'Typology'],
                     ['size', 'Size'],
                     ['year', 'Year'],
-                    ['image', 'Cover Image Path'],
                   ] as const
                 ).map(([k, label]) => (
                   <label key={k} className="space-y-1">
@@ -377,6 +377,18 @@ export const ProjectsView: React.FC = () => {
                   </label>
                 ))}
               </div>
+              <ImagePickerField
+                label="Cover Photo"
+                value={active.image}
+                onChange={(url) =>
+                  updateDraft((prev) => ({
+                    ...prev,
+                    projects: prev.projects.map((p) =>
+                      p.slug === active.slug ? { ...p, image: url } : p
+                    ),
+                  }))
+                }
+              />
               {(['summary', 'challenge', 'solution'] as const).map((field) => (
                 <label key={field} className="block space-y-1">
                   <span className="text-xs uppercase tracking-wider text-[var(--text-secondary)]">
@@ -460,18 +472,17 @@ export const ServicesView: React.FC = () => {
               }
               className="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-sm"
             />
-            <input
-              type="text"
+            <ImagePickerField
+              label="Service Photo"
               value={s.image}
-              onChange={(e) =>
+              onChange={(url) =>
                 updateDraft((prev) => ({
                   ...prev,
                   services: prev.services.map((x) =>
-                    x.id === s.id ? { ...x, image: e.target.value } : x
+                    x.id === s.id ? { ...x, image: url } : x
                   ),
                 }))
               }
-              className="w-full px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-xs font-mono"
             />
           </div>
         ))}
@@ -520,34 +531,30 @@ export const BeforeAfterView: React.FC = () => {
                 beforeStyle={pair.isRealPair ? 'photo' : 'concept'}
               />
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <input
-                type="text"
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <ImagePickerField
+                label="Before — Old Interior"
                 value={pair.beforeImage}
-                onChange={(e) =>
+                onChange={(url) =>
                   updateDraft((prev) => ({
                     ...prev,
                     beforeAfter: prev.beforeAfter.map((p) =>
-                      p.id === pair.id ? { ...p, beforeImage: e.target.value } : p
+                      p.id === pair.id ? { ...p, beforeImage: url } : p
                     ),
                   }))
                 }
-                placeholder="Before image path"
-                className="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] font-mono"
               />
-              <input
-                type="text"
+              <ImagePickerField
+                label="After — New Interior"
                 value={pair.afterImage}
-                onChange={(e) =>
+                onChange={(url) =>
                   updateDraft((prev) => ({
                     ...prev,
                     beforeAfter: prev.beforeAfter.map((p) =>
-                      p.id === pair.id ? { ...p, afterImage: e.target.value } : p
+                      p.id === pair.id ? { ...p, afterImage: url } : p
                     ),
                   }))
                 }
-                placeholder="After image path"
-                className="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] font-mono"
               />
             </div>
             <label className="flex items-center gap-2 text-xs cursor-pointer">

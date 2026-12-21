@@ -522,27 +522,27 @@ export const GALLERY_PHOTOS: GalleryItem[] = [
 export const BEFORE_AFTER_PAIRS = [
   {
     id: 'living-transformation',
-    title: '3BHK Living Room Transformation',
-    location: 'Dindoli, Surat',
-    scope: 'Drag to reveal how our monochrome design concept transforms into a warm turnkey living room',
-    // TODO: Replace beforeImage/afterImage with a matching real before/after construction pair and set beforeStyle: 'photo'
-    beforeImage: '/images/project-living-dindoli.jpg',
-    afterImage: '/images/project-living-dindoli.jpg',
-    beforeLabel: 'Before · Design Concept',
-    afterLabel: 'After · Turnkey Finish',
-    beforeStyle: 'concept' as const,
+    title: 'Old Interior vs New Interior — Living Room',
+    location: 'Surat',
+    scope: 'Drag to compare the old interior transformation into a warm contemporary living space',
+    // TODO: Upload your real matching old-interior and new-interior photos in Admin → Before / After
+    beforeImage: '/images/google/webp/akruti-google-07.webp',
+    afterImage: '/images/google/webp/akruti-google-09.webp',
+    beforeLabel: 'Before · Old Interior',
+    afterLabel: 'After · New Interior',
+    beforeStyle: 'photo' as const,
   },
   {
-    id: 'kitchen-transformation',
-    title: 'Modular Kitchen Makeover',
-    location: 'Vesu, Surat',
-    scope: 'From initial planning draft to bespoke walnut, beige & brushed brass island kitchen',
-    // TODO: Replace beforeImage/afterImage with a matching real before/after construction pair and set beforeStyle: 'photo'
-    beforeImage: '/images/project-kitchen-vesu.jpg',
-    afterImage: '/images/project-kitchen-vesu.jpg',
-    beforeLabel: 'Before · Concept Draft',
-    afterLabel: 'After · Modular Finish',
-    beforeStyle: 'concept' as const,
+    id: 'bedroom-transformation',
+    title: 'Old Interior vs New Interior — Bedroom',
+    location: 'Surat',
+    scope: 'Drag to compare the previous interior setup against the renovated master bedroom',
+    // TODO: Upload your real matching old-interior and new-interior photos in Admin → Before / After
+    beforeImage: '/images/google/webp/akruti-google-05.webp',
+    afterImage: '/images/google/webp/akruti-google-06.webp',
+    beforeLabel: 'Before · Old Interior',
+    afterLabel: 'After · New Interior',
+    beforeStyle: 'photo' as const,
   },
 ];
 

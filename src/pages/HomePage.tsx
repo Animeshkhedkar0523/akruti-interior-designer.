@@ -37,6 +37,7 @@ import { ReviewsCarousel } from '../components/ReviewsCarousel';
 import { ContactSection } from '../components/ContactSection';
 import { Lightbox } from '../components/Lightbox';
 import { useTheme } from '../context/ThemeContext';
+import { useSiteContent } from '../content/useContent';
 
 const HeroSection3D =
   (HERO_MODE as 'film' | '3d') === '3d'
@@ -58,6 +59,11 @@ const SERVICE_ICONS: Record<ServiceItem['icon'], React.FC<{ className?: string }
 
 export const HomePage: React.FC = () => {
   const { reducedMotion } = useTheme();
+  const { snapshot } = useSiteContent();
+  const beforeAfterList =
+    snapshot.beforeAfter.filter((b) => b.enabled !== false).length > 0
+      ? snapshot.beforeAfter.filter((b) => b.enabled !== false)
+      : BEFORE_AFTER_PAIRS;
   const [activeFilter, setActiveFilter] = useState<'all' | GalleryCategory>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeTransform, setActiveTransform] = useState(0);
@@ -158,7 +164,7 @@ export const HomePage: React.FC = () => {
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  const currentPair = BEFORE_AFTER_PAIRS[activeTransform];
+  const currentPair = beforeAfterList[activeTransform % beforeAfterList.length] || BEFORE_AFTER_PAIRS[0];
 
   return (
     <div ref={pageRef} className="w-full">
@@ -620,7 +626,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              {BEFORE_AFTER_PAIRS.map((pair, idx) => (
+              {beforeAfterList.map((pair, idx) => (
                 <button
                   key={pair.id}
                   type="button"
@@ -631,7 +637,7 @@ export const HomePage: React.FC = () => {
                       : 'border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent)]'
                   }`}
                 >
-                  {idx === 0 ? 'Living Room' : 'Kitchen'}
+                  {idx === 0 ? 'Living Room' : 'Bedroom'}
                 </button>
               ))}
             </div>
@@ -643,7 +649,7 @@ export const HomePage: React.FC = () => {
             beforeLabel={currentPair.beforeLabel}
             afterLabel={currentPair.afterLabel}
             alt={currentPair.title}
-            beforeStyle={currentPair.beforeStyle}
+            beforeStyle={currentPair.beforeStyle || 'photo'}
           />
 
           <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">

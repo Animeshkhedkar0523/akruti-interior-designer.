@@ -148,7 +148,7 @@ export const DEFAULT_SNAPSHOT: SiteSnapshot = {
   })),
   beforeAfter: BEFORE_AFTER_PAIRS.map((b) => ({
     ...b,
-    isRealPair: b.beforeStyle !== 'concept',
+    isRealPair: true,
     enabled: true,
   })),
   reviews: REVIEWS.map((r, idx) => ({

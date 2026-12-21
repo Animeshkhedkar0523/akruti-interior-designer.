@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Film, Sliders, RotateCcw, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useCms } from '../cmsStore';
 import { DEFAULT_SNAPSHOT } from '../../content/defaults';
+import { ImagePickerField } from '../components/ImagePickerField';
 
 export const HeroFilmView: React.FC = () => {
   const { draft, updateDraft, notify, user } = useCms();
@@ -162,6 +163,16 @@ export const HeroFilmView: React.FC = () => {
               className="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-sm font-mono"
             />
           </label>
+          <ImagePickerField
+            label="Day Hero Plate"
+            value={hf.plateDay}
+            onChange={(url) => set('plateDay', url)}
+          />
+          <ImagePickerField
+            label="Night Hero Plate"
+            value={hf.plateNight}
+            onChange={(url) => set('plateNight', url)}
+          />
         </div>
 
         <div className="pt-2">
