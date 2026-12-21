@@ -526,8 +526,8 @@ export const BEFORE_AFTER_PAIRS = [
     location: 'Surat',
     scope: 'Drag to compare the old interior transformation into a warm contemporary living space',
     // TODO: Upload your real matching old-interior and new-interior photos in Admin → Before / After
-    beforeImage: '/images/google/webp/akruti-google-07.webp',
-    afterImage: '/images/google/webp/akruti-google-09.webp',
+    beforeImage: '/images/google/webp/akruti-google-09.webp',
+    afterImage: '/images/google/webp/akruti-google-07.webp',
     beforeLabel: 'Before · Old Interior',
     afterLabel: 'After · New Interior',
     beforeStyle: 'photo' as const,
@@ -538,8 +538,8 @@ export const BEFORE_AFTER_PAIRS = [
     location: 'Surat',
     scope: 'Drag to compare the previous interior setup against the renovated master bedroom',
     // TODO: Upload your real matching old-interior and new-interior photos in Admin → Before / After
-    beforeImage: '/images/google/webp/akruti-google-05.webp',
-    afterImage: '/images/google/webp/akruti-google-06.webp',
+    beforeImage: '/images/google/webp/akruti-google-06.webp',
+    afterImage: '/images/google/webp/akruti-google-05.webp',
     beforeLabel: 'Before · Old Interior',
     afterLabel: 'After · New Interior',
     beforeStyle: 'photo' as const,

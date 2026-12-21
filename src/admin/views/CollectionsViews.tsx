@@ -511,15 +511,33 @@ export const BeforeAfterView: React.FC = () => {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif-display text-2xl text-[var(--text)]">{pair.title}</h2>
-              <span
-                className={`px-3 py-1 rounded-full text-[0.68rem] uppercase font-semibold ${
-                  pair.isRealPair
-                    ? 'bg-[var(--sage)]/20 text-[var(--sage-text)]'
-                    : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
-                }`}
-              >
-                {pair.isRealPair ? 'Real Pair' : 'Concept Placeholder'}
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateDraft((prev) => ({
+                      ...prev,
+                      beforeAfter: prev.beforeAfter.map((p) =>
+                        p.id === pair.id
+                          ? { ...p, beforeImage: p.afterImage, afterImage: p.beforeImage }
+                          : p
+                      ),
+                    }))
+                  }
+                  className="px-3 py-1 rounded-full border border-[var(--border)] hover:border-[var(--accent)] text-[0.68rem] uppercase font-semibold text-[var(--text)] cursor-pointer"
+                >
+                  ⇄ Swap Before &amp; After
+                </button>
+                <span
+                  className={`px-3 py-1 rounded-full text-[0.68rem] uppercase font-semibold ${
+                    pair.isRealPair
+                      ? 'bg-[var(--sage)]/20 text-[var(--sage-text)]'
+                      : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
+                  }`}
+                >
+                  {pair.isRealPair ? 'Real Pair' : 'Concept Placeholder'}
+                </span>
+              </div>
             </div>
             <div className="max-w-2xl">
               <BeforeAfterSlider

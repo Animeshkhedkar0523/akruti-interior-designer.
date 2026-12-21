@@ -631,7 +631,7 @@ export const HomePage: React.FC = () => {
                   key={pair.id}
                   type="button"
                   onClick={() => setActiveTransform(idx)}
-                  className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-[0.1em] border transition-colors cursor-pointer ${
+                  className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-[0.1em] whitespace-nowrap border transition-colors cursor-pointer ${
                     activeTransform === idx
                       ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-contrast)]'
                       : 'border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent)]'
