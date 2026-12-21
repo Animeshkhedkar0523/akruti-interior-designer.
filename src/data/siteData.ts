@@ -18,8 +18,8 @@ export const BUSINESS = {
   // EDITABLE PLACEHOLDERS — Update these values in one place only
   // (Also mirror phone/email/address in index.html JSON-LD schema)
   // ──────────────────────────────────────────────────────────────
-  phone: '[ADD NUMBER]',
-  whatsappNumber: '', // Digits only with country code, e.g. '919876543210'
+  phone: '+91 98792 41083',
+  whatsappNumber: '919879241083',
   email: '[ADD EMAIL]',
   address: '[ADD FULL ADDRESS]',
   hours: '[ADD HOURS]',
